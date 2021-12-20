@@ -77,5 +77,32 @@ exit
 sudo systemctl restart postgresql-12
 ```
 
+## 2. Prepare Synthetic Twitter Data
+
+### Download 100k synthetic tweets SQL file
+
+```bash
+# download
+curl -LJO http://cloudberry.ics.uci.edu/img/sample.sql.gz
+# unzip
+gunzip sample.sql.gz
+```
+
+### Load tweets SQL file into PostgreSQL
+#### Create `twitter` database
+```bash
+psql -d postgres -U postgres
+
+postgres=# create database twitter;
+
+postgres=# \q
+```
+#### Load SQL file into `twitter` database
+
+```bash
+psql -U postgres twitter < sample.sql
+```
+
+## 3. Prepare Codebase and Python 3 environment
 
 
