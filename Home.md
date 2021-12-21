@@ -103,6 +103,44 @@ postgres=# \q
 psql -U postgres twitter < sample.sql
 ```
 
-## 3. Prepare Codebase and Python 3 environment
+## 3. Prepare environment and run codebase
 
+### Install Java 11 SDK
+```bash
+sudo yum install java-11-openjdk
+```
+### Install latest sbt
+```bash
+# remove old Bintray repo file
+sudo rm -f /etc/yum.repos.d/bintray-rpm.repo
+curl -L https://www.scala-sbt.org/sbt-rpm.repo > sbt-rpm.repo
+sudo mv sbt-rpm.repo /etc/yum.repos.d/
+sudo yum install sbt
+```
+
+### Clone Rainbow Github repo
+```bash
+sudo yum install git
+git clone https://github.com/ISG-ICS/rainbow.git
+```
+### Run Rainbow Server
+```bash
+cd rainbow/server
+sbt run
+```
+For the first time running `sbt`, it will take a while. Wait until the following messages are shown:
+```bash
+
+--- (Running the application, auto-reloading is enabled) ---
+
+[info] p.c.s.AkkaHttpServer - Listening for HTTP on /0:0:0:0:0:0:0:0:9000
+
+(Server started, use Enter to stop and go back to the console...)
+
+```
+**Note: do not close the terminal, otherwise the server will be shutdown.**
+
+### Congratulations! Rainbow is running! 
+You can access Rainbow through `http://[your_machine_ip]:9000`. Then you should see the following web page:
+![rainbow-screen](https://github.com/ISG-ICS/rainbow/blob/main/pub/rainbow.png)
 
